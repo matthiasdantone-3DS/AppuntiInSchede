@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Appunti a mano in schede</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Appunti a mano in schede</h1>
+    <p class="subtitle">Trasforma i tuoi appunti in schede di studio e domande di verifica</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="carica" role="tab">Carica</button>
+    <button class="tab" data-tab="schede" role="tab">Schede</button>
+    <button class="tab" data-tab="quiz" role="tab">Quiz</button>
+    <button class="tab" data-tab="account" role="tab">Account</button>
+  </nav>
+
+  <main>
+    <section id="tab-carica" class="tab-panel active">
+      <div class="card">
+        <h2>Carica una foto degli appunti</h2>
+        <p class="hint">Scatta o seleziona una foto. Il testo viene estratto automaticamente (OCR).</p>
+        <div class="upload-row">
+          <input type="file" id="fileInput" accept="image/*" capture="environment" />
+          <button id="ocrBtn" class="btn primary" disabled>Analizza foto</button>
+        </div>
+        <div id="previewBox" class="preview-box hidden">
+          <img id="previewImg" alt="Anteprima appunti" />
+        </div>
+        <div id="ocrStatus" class="status"></div>
+        <div id="ocrProgress" class="progress hidden"><div class="progress-bar"></div></div>
+      </div>
+
+      <div class="card">
+        <h2>Testo estratto</h2>
+        <textarea id="extractedText" rows="8" placeholder="Il testo apparirà qui. Puoi modificarlo prima di creare le schede."></textarea>
+        <div class="form-row">
+          <label>Materia
+            <input type="text" id="subjectInput" placeholder="es. Informatica" />
+          </label>
+          <label>Titolo
+            <input type="text" id="titleInput" placeholder="es. Reti e protocolli" />
+          </label>
+        </div>
+        <button id="buildBtn" class="btn primary">Crea schede e domande</button>
+        <div id="buildStatus" class="status"></div>
+      </div>
+    </section>
+
+    <section id="tab-schede" class="tab-panel">
+      <div class="card">
+        <div class="search-row">
+          <input type="search" id="searchInput" placeholder="Cerca nelle schede..." />
+          <select id="filterSubject">
+            <option value="">Tutte le materie</option>
+          </select>
+        </div>
+        <div id="cardsCount" class="count"></div>
+      </div>
+      <div id="cardsList" class="cards-list"></div>
+    </section>
+
+    <section id="tab-quiz" class="tab-panel">
+      <div class="card">
+        <h2>Quiz di verifica</h2>
+        <p class="hint">Domande generate dalle tue schede. Rispondi e controlla il punteggio.</p>
+        <div class="quiz-controls">
+          <select id="quizSubject">
+            <option value="">Tutte le materie</option>
+          </select>
+          <button id="startQuizBtn" class="btn primary">Inizia quiz</button>
+        </div>
+        <div id="quizArea"></div>
+        <div id="quizResult" class="status"></div>
+      </div>
+    </section>
+
+    <section id="tab-account" class="tab-panel">
+      <div class="card">
+        <h2>Account</h2>
+        <p class="hint">Gli account sono salvati solo su questo dispositivo (localStorage). Le password sono salvate solo come hash (bcrypt con salt).</p>
+        <div id="authStatus" class="status"></div>
+        <div id="authForms">
+          <div class="form-row">
+            <label>Nome utente
+              <input type="text" id="usernameInput" autocomplete="username" />
+            </label>
+            <label>Password
+              <input type="password" id="passwordInput" autocomplete="current-password" />
+            </label>
+          </div>
+          <div class="btn-row">
+            <button id="registerBtn" class="btn secondary">Registrati</button>
+            <button id="loginBtn" class="btn primary">Accedi</button>
+            <button id="logoutBtn" class="btn danger hidden">Esci</button>
+          </div>
+        </div>
+        <div id="userBox" class="hidden">
+          <p>Connesso come: <strong id="currentUser"></strong></p>
+          <p class="hint">Le schede sono associate al tuo account.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Appunti a mano in schede — per studiare meglio.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ocr.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
